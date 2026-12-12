@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7dce5"><title>HBD Tasu 19 ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient"><span>✿</span><span>♡</span><span>✧</span><span>❀</span><span>♡</span></div>
+  <header class="top"><a class="brand" href="#">for Tasu <span>♡</span></a><span class="tiny">A little world made with love</span></header>
+
+  <main>
+    <section id="intro" class="screen hero">
+      <div class="eyebrow">A little surprise, made just for you</div>
+      <div class="envelope-wrap" id="openEnvelope" role="button" tabindex="0" aria-label="Open your birthday letter">
+        <div class="envelope"><div class="letter"><span>To my favourite person</span><b>Happy Birthday</b><small>Tap to open ♡</small></div><div class="flap"></div><div class="seal">T</div></div>
+      </div>
+      <h1>For my <i>sunshine</i>, Tasu</h1>
+      <p class="lead">I made a tiny world for your special day.<br>Every little corner holds a piece of my heart.</p>
+      <button class="primary" id="begin">Open your surprise <span>♡</span></button>
+      <div class="hint">with all my love · 06 March</div>
+    </section>
+
+    <section id="welcome" class="screen section hidden">
+      <div class="eyebrow">Today is all about you</div><h2>Happy 19th Birthday,<br><i>my Tasu.</i></h2>
+      <p class="lead">I wish I could pause time and keep every beautiful moment with you a little longer. Today, I just want you to feel loved.</p>
+      <div class="flower">✿</div><button class="primary next" data-next="memories">Let's remember us <span>→</span></button>
+    </section>
+
+    <section id="memories" class="screen section hidden">
+      <div class="eyebrow">Little pieces of forever</div><h2>Our <i>memories</i></h2>
+      <p class="lead">Every photo has a story. Add our favourite moments here.</p>
+      <label class="upload">＋ Add our photos<input id="photoInput" type="file" accept="image/*" multiple hidden></label>
+      <div id="photoGrid" class="photo-grid"><div class="empty-photo">♡<small>Your memories will bloom here</small></div></div>
+      <button class="primary next" data-next="littlethings">A few things I love <span>→</span></button>
+    </section>
+
+    <section id="littlethings" class="screen section hidden">
+      <div class="eyebrow">Open them one by one</div><h2>19 little <i>things</i></h2>
+      <p class="lead">Nineteen tiny letters. Each one is a reason you are special to me.</p>
+      <div id="envelopes" class="envelope-grid"></div>
+      <p class="small-note">Tap an envelope to reveal a little message ♡</p>
+      <button class="primary next" data-next="letter">One more thing… <span>→</span></button>
+    </section>
+
+    <section id="letter" class="screen section hidden">
+      <div class="eyebrow">From my heart to yours</div><h2>A letter for <i>you</i></h2>
+      <article class="letter-paper">
+        <div class="paper-flower">❀</div>
+        <p>আমার প্রিয় Tasu,</p>
+        <p>তোমাকে নিয়ে লিখতে বসলে মনে হয়, কত কথা জমে আছে! আমাদের ছোট ছোট মুহূর্ত, হাসি, অভিমান, একসাথে কাটানো দিন—সবকিছুই আমার কাছে ভীষণ special।</p>
+        <p>তোমার হাসিটা যেন কখনো হারিয়ে না যায়। জীবনের প্রতিটি পথে তুমি ভালো থেকো, নিজের স্বপ্নগুলো পূরণ করো। আর মনে রেখো, তোমার পাশে থাকার জন্য একজন মানুষ সবসময় মন থেকে দোয়া করে।</p>
+        <p>আল্লাহ তোমার জীবনটা সুন্দর করে দিন। তোমার প্রতিটি দিন হোক শান্তি, আনন্দ আর ভালোবাসায় ভরা।</p>
+        <p class="sign">ভালোবাসি তোমাকে,<br>তোমার মানুষটা ♡</p>
+      </article>
+      <button class="primary next" data-next="song">Listen to something special <span>→</span></button>
+    </section>
+
+    <section id="song" class="screen section hidden">
+      <div class="eyebrow">A song made for your day</div><h2>তোমার নিজের নামে<br><i>গান শুনবে?</i></h2>
+      <p class="lead">Press play, and let this little song be yours.</p>
+      <div class="music-card"><div class="disc">♫</div><div><b>My Sunshine After Rain</b><small>A birthday song for Tasu</small></div><button id="play" class="play" aria-label="Play song">▶</button></div>
+      <audio id="audio" controls preload="metadata"></audio>
+      <label class="upload song-upload">＋ Add the birthday song (MP3)<input id="songInput" type="file" accept="audio/*" hidden></label>
+      <p class="small-note">The song file is played from this device. Add the final MP3 here.</p>
+      <button class="primary next" data-next="final">One last surprise <span>→</span></button>
+    </section>
+
+    <section id="final" class="screen section hidden">
+      <div class="final-heart">♡</div><div class="eyebrow">Until every birthday after this</div>
+      <h2>My favourite part<br>of life is <i>you.</i></h2>
+      <p class="lead">Happy Birthday, Tasu. May this new year bring you a thousand reasons to smile. I love you. ♡</p>
+      <div class="signature">Forever yours</div><button class="ghost" id="restart">Read it all again ↺</button>
+    </section>
+  </main>
+
+  <footer>Made with love, only for Tasu <span>♡</span></footer>
+  <div id="messageModal" class="modal hidden"><div class="modal-card"><button class="close" id="closeModal">×</button><div class="modal-rose">✿</div><div class="eyebrow">A little note for you</div><p id="messageText"></p><small>Always remember this ♡</small></div></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body></html>

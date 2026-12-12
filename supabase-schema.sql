@@ -1,0 +1,6 @@
+-- Optional cloud storage setup for shared photo memories.
+-- Run in Supabase SQL Editor. Create a public Storage bucket named "tasu-memories"
+-- in Storage > Buckets if you want persistent online photo uploads.
+-- For a private personal birthday site, keep the bucket private and use signed URLs instead.
+-- This starter intentionally keeps photo uploads local in the visitor's browser until
+-- you decide the access rules. Do not put a service_role key in frontend code.

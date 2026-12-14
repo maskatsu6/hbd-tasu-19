@@ -26,7 +26,23 @@
     <section id="welcome" class="screen section hidden">
       <div class="eyebrow">Today is all about you</div><h2>Happy 19th Birthday,<br><i>my Tasu.</i></h2>
       <p class="lead">I wish I could pause time and keep every beautiful moment with you a little longer. Today, I just want you to feel loved.</p>
-      <div class="flower">✿</div><button class="primary next" data-next="memories">Let's remember us <span>→</span></button>
+      <div class="flower">✿</div><button class="primary next" data-next="birthdaydate">See your special day <span>→</span></button>
+    </section>
+
+
+    <section id="birthdaydate" class="screen section hidden date-screen">
+      <div class="eyebrow">A day the world became more beautiful</div>
+      <h2>The day my <i>favorite person</i><br>came into this world. ♡</h2>
+      <div class="date-bloom" aria-label="March 6">
+        <span class="petal p1">✿</span><span class="petal p2">✿</span>
+        <span class="petal p3">✿</span><span class="petal p4">✿</span>
+        <span class="date-center">♡</span>
+      </div>
+      <div class="date-english">March 6</div>
+      <div class="date-bangla">মার্চ ৬</div>
+      <p class="lead date-caption">The most beautiful date in my little world.</p>
+      <div class="falling-petals" aria-hidden="true"><span>✿</span><span>❀</span><span>✿</span><span>❀</span><span>✿</span><span>❀</span></div>
+      <button class="primary next" data-next="memories">Our memories <span>→</span></button>
     </section>
 
     <section id="memories" class="screen section hidden">
@@ -62,9 +78,8 @@
       <div class="eyebrow">A song made for your day</div><h2>তোমার নিজের নামে<br><i>গান শুনবে?</i></h2>
       <p class="lead">Press play, and let this little song be yours.</p>
       <div class="music-card"><div class="disc">♫</div><div><b>My Sunshine After Rain</b><small>A birthday song for Tasu</small></div><button id="play" class="play" aria-label="Play song">▶</button></div>
-      <audio id="audio" controls preload="metadata"></audio>
-      <label class="upload song-upload">＋ Add the birthday song (MP3)<input id="songInput" type="file" accept="audio/*" hidden></label>
-      <p class="small-note">The song file is played from this device. Add the final MP3 here.</p>
+      <audio id="audio" controls preload="metadata" src="my_sunshine_after_rain.mp3"></audio>
+      <p class="small-note">A little song, just for you. The music begins when you open your surprise ♡</p>
       <button class="primary next" data-next="final">One last surprise <span>→</span></button>
     </section>
 
@@ -76,6 +91,7 @@
     </section>
   </main>
 
+  <button id="musicToggle" class="floating-music" aria-label="Pause background music" title="Music">♫</button>
   <footer>Made with love, only for Tasu <span>♡</span></footer>
   <div id="messageModal" class="modal hidden"><div class="modal-card"><button class="close" id="closeModal">×</button><div class="modal-rose">✿</div><div class="eyebrow">A little note for you</div><p id="messageText"></p><small>Always remember this ♡</small></div></div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>

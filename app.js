@@ -22,9 +22,22 @@ const messages = [
 ];
 
 const $ = (s) => document.querySelector(s);
-const sections = ["intro","welcome","memories","littlethings","letter","song","final"];
+const sections = ["intro","welcome","birthdaydate","memories","littlethings","letter","song","final"];
 function show(id){sections.forEach(x=>$("#"+x).classList.toggle("hidden",x!==id));window.scrollTo({top:0,behavior:"smooth"});}
-function start(){ $("#openEnvelope").classList.add("open"); setTimeout(()=>show("welcome"),650); }
+let surpriseStarted = false;
+function start(){
+  $("#openEnvelope").classList.add("open");
+  if (!surpriseStarted) {
+    surpriseStarted = true;
+    const audio = $("#audio");
+    audio.volume = 0.75;
+    audio.play().catch(() => {
+      // Some browsers may still require a second tap on the visible play control.
+      $("#play").textContent = "▶";
+    });
+  }
+  setTimeout(()=>show("welcome"),650);
+}
 $("#begin").addEventListener("click",start);
 $("#openEnvelope").addEventListener("click",start);
 $("#openEnvelope").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();start();}});
@@ -43,8 +56,29 @@ $("#photoInput").addEventListener("change",e=>{
   const grid=$("#photoGrid"); grid.innerHTML="";
   [...e.target.files].forEach(file=>{if(!file.type.startsWith("image/"))return;const img=document.createElement("img");img.alt="A memory";img.src=URL.createObjectURL(file);grid.appendChild(img);});
 });
-$("#songInput").addEventListener("change",e=>{
-  const file=e.target.files[0]; if(!file)return;
-  $("#audio").src=URL.createObjectURL(file); $("#audio").load(); $("#audio").play().catch(()=>{});
+$("#play").addEventListener("click",()=>{
+  const a=$("#audio");
+  if(a.paused) a.play().catch(()=>{});
+  else a.pause();
 });
-$("#play").addEventListener("click",()=>{const a=$("#audio");if(!a.src){$("#songInput").click();return;}if(a.paused)a.play();else a.pause();});
+$("#audio").addEventListener("play",()=>$("#play").textContent="Ⅱ");
+$("#audio").addEventListener("pause",()=>$("#play").textContent="▶");
+
+
+// Persistent background music control (available on every section).
+const musicToggle = $("#musicToggle");
+$("#audio").addEventListener("play", () => {
+  $("#play").textContent = "Ⅱ";
+  musicToggle.textContent = "Ⅱ";
+  document.body.classList.add("music-playing");
+});
+$("#audio").addEventListener("pause", () => {
+  $("#play").textContent = "▶";
+  musicToggle.textContent = "♫";
+  document.body.classList.remove("music-playing");
+});
+musicToggle.addEventListener("click", () => {
+  const audio = $("#audio");
+  if (audio.paused) audio.play().catch(() => {});
+  else audio.pause();
+});
